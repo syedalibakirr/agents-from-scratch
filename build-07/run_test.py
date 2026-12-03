@@ -16,8 +16,8 @@ Usage:
 """
 import argparse, difflib, filecmp, json, os, re, shutil, subprocess, sys, time
 
-PRISTINE  = os.path.expanduser("~/Desktop/build7-pristine")   # the clean copy, never touched
-RUNS_DIR  = os.path.expanduser("~/Desktop/build7-runs")       # outside the repo: diffs contain private code
+PRISTINE  = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_private", "build7-pristine")   # the clean copy, never touched (gitignored)
+RUNS_DIR  = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_private", "build7-runs")       # in _private/, which is gitignored: diffs contain private code
 TRACE_DIR = "traces"                                           # gitignored (*.jsonl)
 RESULTS   = "results.jsonl"                                    # gitignored (*.jsonl)
 MODEL     = os.environ.get("MODEL", "claude-sonnet-5-5")

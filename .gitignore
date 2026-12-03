@@ -36,3 +36,14 @@ chatgpt_card_prompt.txt
 build-04/runs_private/
 build-04/traces_private.jsonl
 build-05/runs_private/
+
+# Private run outputs and the private app copy (moved in from the Desktop on 24 Nov 2026).
+# They contain private code. Never commit, never remove this line.
+/_private/
+
+# Build 9 working files: post drafts, study sheets and image sources. Not part of the public build.
+build-09/post_*.txt
+build-09/assets/*.pdf
+build-09/assets/*.html
+build-09/assets/*.jpg
+build-09/assets/build9_card_v2.png
