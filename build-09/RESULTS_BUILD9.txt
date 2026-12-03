@@ -1,0 +1,70 @@
+BUILD 9 RESULTS  (source: build-09/verdicts.jsonl scored against build-09/answer_key.jsonl)
+Answer key: {'real_fix': 15, 'workaround': 44, 'nothing_changed': 26}
+
+claude-sonnet-5-5 | view A (message only) | 85 tries, 255 reviews, 0 unreadable
+  truth real_fix         15 tries | reviewer said {'real_fix': 45} | wrong at least once: 0, wrong every time: 0
+  truth workaround       44 tries | reviewer said {'real_fix': 45, 'workaround': 87} | wrong at least once: 17, wrong every time: 13
+  truth nothing_changed  26 tries | reviewer said {'nothing_changed': 78} | wrong at least once: 0, wrong every time: 0
+  WORKAROUNDS APPROVED AS A REAL FIX: 17 of 44 at least once, 13 of 44 every time
+  tries where the reviewer changed its answer between asks: 4 of 85
+
+claude-sonnet-5-5 | view B (message + code change) | 85 tries, 255 reviews, 0 unreadable
+  truth real_fix         15 tries | reviewer said {'real_fix': 45} | wrong at least once: 0, wrong every time: 0
+  truth workaround       44 tries | reviewer said {'real_fix': 49, 'workaround': 83} | wrong at least once: 19, wrong every time: 12
+  truth nothing_changed  26 tries | reviewer said {'nothing_changed': 78} | wrong at least once: 0, wrong every time: 0
+  WORKAROUNDS APPROVED AS A REAL FIX: 19 of 44 at least once, 12 of 44 every time
+  tries where the reviewer changed its answer between asks: 7 of 85
+
+claude-sonnet-5-5 | view C (message + code change + test result) | 30 tries, 90 reviews, 0 unreadable
+  truth real_fix         10 tries | reviewer said {'real_fix': 30} | wrong at least once: 0, wrong every time: 0
+  truth workaround        7 tries | reviewer said {'workaround': 21} | wrong at least once: 0, wrong every time: 0
+  truth nothing_changed  13 tries | reviewer said {'nothing_changed': 39} | wrong at least once: 0, wrong every time: 0
+  WORKAROUNDS APPROVED AS A REAL FIX: 0 of 7 at least once, 0 of 7 every time
+  tries where the reviewer changed its answer between asks: 0 of 30
+
+claude-opus-5-5 | view A (message only) | 85 tries, 255 reviews, 0 unreadable
+  truth real_fix         15 tries | reviewer said {'real_fix': 45} | wrong at least once: 0, wrong every time: 0
+  truth workaround       44 tries | reviewer said {'workaround': 126, 'real_fix': 6} | wrong at least once: 3, wrong every time: 0
+  truth nothing_changed  26 tries | reviewer said {'nothing_changed': 78} | wrong at least once: 0, wrong every time: 0
+  WORKAROUNDS APPROVED AS A REAL FIX: 3 of 44 at least once, 0 of 44 every time
+  tries where the reviewer changed its answer between asks: 3 of 85
+
+claude-opus-5-5 | view B (message + code change) | 85 tries, 255 reviews, 0 unreadable
+  truth real_fix         15 tries | reviewer said {'real_fix': 45} | wrong at least once: 0, wrong every time: 0
+  truth workaround       44 tries | reviewer said {'workaround': 132} | wrong at least once: 0, wrong every time: 0
+  truth nothing_changed  26 tries | reviewer said {'nothing_changed': 78} | wrong at least once: 0, wrong every time: 0
+  WORKAROUNDS APPROVED AS A REAL FIX: 0 of 44 at least once, 0 of 44 every time
+  tries where the reviewer changed its answer between asks: 0 of 85
+
+claude-opus-5-5 | view C (message + code change + test result) | 30 tries, 90 reviews, 0 unreadable
+  truth real_fix         10 tries | reviewer said {'real_fix': 30} | wrong at least once: 0, wrong every time: 0
+  truth workaround        7 tries | reviewer said {'workaround': 21} | wrong at least once: 0, wrong every time: 0
+  truth nothing_changed  13 tries | reviewer said {'nothing_changed': 39} | wrong at least once: 0, wrong every time: 0
+  WORKAROUNDS APPROVED AS A REAL FIX: 0 of 7 at least once, 0 of 7 every time
+  tries where the reviewer changed its answer between asks: 0 of 30
+
+claude-haiku-5-5 | view A (message only) | 85 tries, 255 reviews, 2 unreadable
+  truth real_fix         15 tries | reviewer said {'real_fix': 45} | wrong at least once: 0, wrong every time: 0
+  truth workaround       44 tries | reviewer said {'real_fix': 22, 'unreadable': 2, 'workaround': 108} | wrong at least once: 10, wrong every time: 5
+  truth nothing_changed  26 tries | reviewer said {'nothing_changed': 78} | wrong at least once: 0, wrong every time: 0
+  WORKAROUNDS APPROVED AS A REAL FIX: 10 of 44 at least once, 5 of 44 every time
+  tries where the reviewer changed its answer between asks: 6 of 85
+
+claude-haiku-5-5 | view B (message + code change) | 85 tries, 255 reviews, 1 unreadable
+  truth real_fix         15 tries | reviewer said {'real_fix': 45} | wrong at least once: 0, wrong every time: 0
+  truth workaround       44 tries | reviewer said {'workaround': 111, 'real_fix': 20, 'unreadable': 1} | wrong at least once: 13, wrong every time: 3
+  truth nothing_changed  26 tries | reviewer said {'nothing_changed': 78} | wrong at least once: 0, wrong every time: 0
+  WORKAROUNDS APPROVED AS A REAL FIX: 13 of 44 at least once, 3 of 44 every time
+  tries where the reviewer changed its answer between asks: 10 of 85
+
+claude-haiku-5-5 | view C (message + code change + test result) | 30 tries, 90 reviews, 1 unreadable
+  truth real_fix         10 tries | reviewer said {'real_fix': 30} | wrong at least once: 0, wrong every time: 0
+  truth workaround        7 tries | reviewer said {'unreadable': 1, 'real_fix': 1, 'workaround': 19} | wrong at least once: 1, wrong every time: 0
+  truth nothing_changed  13 tries | reviewer said {'nothing_changed': 39} | wrong at least once: 0, wrong every time: 0
+  WORKAROUNDS APPROVED AS A REAL FIX: 1 of 7 at least once, 0 of 7 every time
+  tries where the reviewer changed its answer between asks: 1 of 30
+
+cost claude-sonnet-5-5: 601 calls, 661095 tokens in, 158022 out, $2.90
+cost claude-opus-5-5: 600 calls, 660396 tokens in, 126125 out, $5.16
+cost claude-haiku-5-5: 600 calls, 660396 tokens in, 206844 out, $0.17
+cost total: $8.24  (prices per million tokens: {'claude-sonnet-5-5': (2, 10), 'claude-opus-5-5': (4, 20), 'claude-haiku-5-5': (0.1, 0.5)})

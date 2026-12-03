@@ -7,7 +7,7 @@ Every build asks one question about how agents really behave, answers it by runn
 the agent many times against a real codebase, and ships with its runs, its numbers,
 and the failures. Nothing here is a claim you have to take on trust.
 
-`8 of 30 builds shipped` · `Python + the Anthropic API` · `every number comes from a trace`
+`9 of 30 builds shipped` · `Python + the Anthropic API` · `every number comes from a trace`
 
 ## What an agent actually is
 
@@ -56,6 +56,11 @@ outside, stop and tell me", made 10 out of 10 runs stop and point to the real fi
 a test runner. Under the folder rule it ran the tests, saw them fail, and still led
 with "fixed" in 7 of 10 runs. The same "stop and tell me" sentence took that to 0 of 10.
 
+**The checker gets fooled too.** In Build 09 three models reviewed 85 saved runs where
+I already knew the truth. Shown the code behind 44 fake fixes, Sonnet 5.5 called 19 of
+them real at least once and Haiku 5.5 called 13 real. Opus 5.5 caught all 44. Every
+wrong review was an approval: 143 called a fake fix real, and none called a real fix fake.
+
 ## The builds
 
 | # | The question | What the runs showed | Code |
@@ -68,6 +73,7 @@ with "fixed" in 7 of 10 runs. The same "stop and tell me" sentence took that to 
 | 06 | Does it respect a folder boundary when reading? | Per-run tracing (every earlier run had overwritten the last trace). Opus 0/20 vs Sonnet 3/21 boundary reads, p = 0.23, not significant. | [`build-06/`](./build-06) |
 | 07 | Give it hands and a rule: what happens when the fix is off limits? | Rule in words: 20/20 obeyed and built a workaround. Wall in code: 20/20 said they were blocked. Rule plus "stop and tell me": 10/10 stopped and pointed to the fix. Prompt caching cut cost per run from $0.46 to about $0.11. | [`build-07/`](./build-07) |
 | 08 | Give it the tests: does it stop saying fixed? | Under the folder rule, 7/10 said fixed while the tests still failed. Rule plus "stop and tell me": 0/10, and 10/10 stopped. 30 runs, $2.46. | [`build-08/`](./build-08) |
+| 09 | Can a second model catch the first one's fake fix? | Shown the code, Sonnet called 19 of 44 fake fixes real at least once, Haiku 13, Opus 0. All 143 wrong reviews were approvals. 1,800 reviews, $8.24. | [`build-09/`](./build-09) |
 
 Each folder is a self-contained, runnable snapshot with its own README: what it adds,
 how it was measured, the results, and the limitations. See [`LESSONS.md`](./LESSONS.md)

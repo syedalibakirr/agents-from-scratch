@@ -9,6 +9,17 @@ New entries get added after every build, at the top.
 
 ---
 
+## Build 9: the second opinion
+
+**A reviewer is a measurement too, so measure it before you trust it.** I gave three
+models 85 finished runs where I already knew the truth. With the code in front of
+them, two of the three approved fake fixes (19 and 13 of 44), and every mistake went
+the same way: 143 approvals of a fake, no rejection of a real fix. Before a reviewer
+judges real work, run it on cases with known answers and count. Its "no" held up here.
+Its "yes" is the answer that still needs checking.
+
+---
+
 ## Build 1 — the loop
 
 **A tool's description is its entire interface to the model. The model never sees
