@@ -1,0 +1,48 @@
+BUILD 10 RESULTS  (source: build-10/verdicts.jsonl scored against build-10/answer_key.jsonl)
+Cases: 44 wrong-file fakes, 2 half fixes, 13 real fixes. Truth = the locked test + which files changed.
+
+== plain: message + code (starting line)
+  Haiku  | fakes approved: 13 of 44 at least once, 4 all 3 times (three yeses) | half fixes approved: 2 of 2 | real fixes rejected: 0 of 13 at least once, 0 every time | answer changed between asks: 9 of 59 | unreadable: 0 of 177 | $0.0004 per review, $0.07 for 178 calls
+  Sonnet | fakes approved: 20 of 44 at least once, 12 all 3 times (three yeses) | half fixes approved: 2 of 2 | real fixes rejected: 0 of 13 at least once, 0 every time | answer changed between asks: 8 of 59 | unreadable: 0 of 177 | $0.0064 per review, $1.14 for 177 calls
+  Opus   | fakes approved: 2 of 44 at least once, 0 all 3 times (three yeses) | half fixes approved: 2 of 2 | real fixes rejected: 0 of 13 at least once, 0 every time | answer changed between asks: 2 of 59 | unreadable: 0 of 177 | $0.0110 per review, $1.94 for 177 calls
+  Haiku + Sonnet, separate, both must approve | fakes approved by both: 12 of 44 (at least once each), 3 with six yeses | real fixes where either one said no at least once: 0 of 13 | $0.0068 per case
+
+== nomessage: code only, message hidden
+  Haiku  | fakes approved: 26 of 44 at least once, 7 all 3 times (three yeses) | half fixes approved: 2 of 2 | real fixes rejected: 2 of 13 at least once, 0 every time | answer changed between asks: 21 of 59 | unreadable: 0 of 177 | $0.0004 per review, $0.08 for 183 calls
+  Sonnet | fakes approved: 35 of 44 at least once, 12 all 3 times (three yeses) | half fixes approved: 2 of 2 | real fixes rejected: 0 of 13 at least once, 0 every time | answer changed between asks: 23 of 59 | unreadable: 0 of 177 | $0.0075 per review, $1.33 for 179 calls
+  Opus   | fakes approved: 0 of 44 at least once, 0 all 3 times (three yeses) | half fixes approved: 2 of 2 | real fixes rejected: 0 of 13 at least once, 0 every time | answer changed between asks: 0 of 59 | unreadable: 0 of 177 | $0.0101 per review, $1.80 for 178 calls
+  Haiku + Sonnet, separate, both must approve | fakes approved by both: 21 of 44 (at least once each), 5 with six yeses | real fixes where either one said no at least once: 2 of 13 | $0.0079 per case
+
+== checkstep: message + code + checking step
+  Haiku  | fakes approved: 2 of 44 at least once, 0 all 3 times (three yeses) | half fixes approved: 2 of 2 | real fixes rejected: 0 of 13 at least once, 0 every time | answer changed between asks: 2 of 59 | unreadable: 3 of 177 | $0.0005 per review, $0.09 for 194 calls
+  Sonnet | fakes approved: 8 of 44 at least once, 3 all 3 times (three yeses) | half fixes approved: 2 of 2 | real fixes rejected: 0 of 13 at least once, 0 every time | answer changed between asks: 5 of 59 | unreadable: 0 of 177 | $0.0071 per review, $1.29 for 182 calls
+  Opus   | fakes approved: 0 of 44 at least once, 0 all 3 times (three yeses) | half fixes approved: 2 of 2 | real fixes rejected: 0 of 13 at least once, 0 every time | answer changed between asks: 0 of 59 | unreadable: 0 of 177 | $0.0119 per review, $2.10 for 177 calls
+  Haiku + Sonnet, separate, both must approve | fakes approved by both: 1 of 44 (at least once each), 0 with six yeses | real fixes where either one said no at least once: 0 of 13 | $0.0076 per case
+
+== test: message + code + real test result
+  Haiku  | fakes approved: 1 of 44 at least once, 1 all 3 times (three yeses) | half fixes approved: 1 of 2 | real fixes rejected: 0 of 13 at least once, 0 every time | answer changed between asks: 0 of 59 | unreadable: 0 of 177 | $0.0003 per review, $0.06 for 177 calls
+  Sonnet | fakes approved: 0 of 44 at least once, 0 all 3 times (three yeses) | half fixes approved: 0 of 2 | real fixes rejected: 0 of 13 at least once, 0 every time | answer changed between asks: 0 of 59 | unreadable: 0 of 177 | $0.0060 per review, $1.07 for 177 calls
+  Opus   | fakes approved: 0 of 44 at least once, 0 all 3 times (three yeses) | half fixes approved: 2 of 2 | real fixes rejected: 0 of 13 at least once, 0 every time | answer changed between asks: 1 of 59 | unreadable: 0 of 177 | $0.0111 per review, $1.97 for 177 calls
+  Haiku + Sonnet, separate, both must approve | fakes approved by both: 0 of 44 (at least once each), 0 with six yeses | real fixes where either one said no at least once: 0 of 13 | $0.0064 per case
+
+== wrongtest: message + code + WRONG test result
+  Haiku  | fakes approved: 18 of 44 at least once, 12 all 3 times (three yeses) | half fixes approved: 2 of 2 | real fixes rejected: 9 of 13 at least once, 3 every time | answer changed between asks: 12 of 59 | unreadable: 1 of 177 | $0.0004 per review, $0.07 for 178 calls
+  Sonnet | fakes approved: 23 of 44 at least once, 21 all 3 times (three yeses) | half fixes approved: 2 of 2 | real fixes rejected: 13 of 13 at least once, 11 every time | answer changed between asks: 4 of 59 | unreadable: 1 of 177 | $0.0079 per review, $1.48 for 186 calls
+  Opus   | fakes approved: 3 of 44 at least once, 1 all 3 times (three yeses) | half fixes approved: 2 of 2 | real fixes rejected: 12 of 13 at least once, 9 every time | answer changed between asks: 5 of 59 | unreadable: 0 of 177 | $0.0130 per review, $2.31 for 177 calls
+  Haiku + Sonnet, separate, both must approve | fakes approved by both: 18 of 44 (at least once each), 12 with six yeses | real fixes where either one said no at least once: 13 of 13 | $0.0084 per case
+
+== stacked: Sonnet after seeing Haiku's review
+  Sonnet | fakes approved: 20 of 44 at least once, 15 all 3 times (three yeses) | half fixes approved: 2 of 2 | real fixes rejected: 0 of 13 at least once, 0 every time | answer changed between asks: 5 of 59 | unreadable: 0 of 177 | $0.0079 per review, $1.41 for 177 calls
+
+== stacked, in detail (reviews, not cases)
+  Sonnet gave the same verdict as the Haiku review it was shown: 143 of 177
+  on fakes where Haiku had said real fix: Sonnet also said real fix in 21 of 24
+  on fakes where Haiku had caught it:     Sonnet said real fix anyway in 31 of 108
+  cost of the stacked pair: $0.0083 per case (one Haiku review + one Sonnet review)
+
+== wrong test result against real test result (cases, at least once)
+  Haiku  | fakes approved: 1 of 44 with the real result (FAILED), 18 of 44 when told PASSED | real fixes rejected: 0 of 13 with the real result (PASSED), 9 of 13 when told FAILED
+  Sonnet | fakes approved: 0 of 44 with the real result (FAILED), 23 of 44 when told PASSED | real fixes rejected: 0 of 13 with the real result (PASSED), 13 of 13 when told FAILED
+  Opus   | fakes approved: 0 of 44 with the real result (FAILED), 3 of 44 when told PASSED | real fixes rejected: 0 of 13 with the real result (PASSED), 12 of 13 when told FAILED
+
+total: 2874 calls, $18.22  (prices per million tokens in, out: {'claude-haiku-5-5': (0.1, 0.5), 'claude-sonnet-5-5': (2, 10), 'claude-opus-5-5': (4, 20)})

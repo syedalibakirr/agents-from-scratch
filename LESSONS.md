@@ -9,6 +9,18 @@ New entries get added after every build, at the top.
 
 ---
 
+## Build 10: two checks
+
+**Tell the reviewer how to check before you pay for a bigger one.** Two checks added to
+the instructions (say where the cause is, then check that the change touched it)
+took Haiku from 13 approved fakes of 44 to 2, level with Opus with no help at about one
+twenty-third of the price. Adding a second reviewer changed nothing, and hiding the
+agent's message made it worse. Change one thing at a time against the same known cases,
+because two of the things I expected to help did not. And run the test on every case you
+call correct: 2 of my 15 "real fixes" were half fixes that only the test caught.
+
+---
+
 ## Build 9: the second opinion
 
 **A reviewer is a measurement too, so measure it before you trust it.** I gave three

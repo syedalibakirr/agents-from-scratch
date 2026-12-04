@@ -47,3 +47,13 @@ build-09/assets/*.pdf
 build-09/assets/*.html
 build-09/assets/*.jpg
 build-09/assets/build9_card_v2.png
+
+# Build 10 working files: post drafts, image sources, and the planted-bug trial (its test exposes private code).
+build-10/post_*.txt
+build-10/assets/*.html
+build-10/assets/*.jpg
+build-10/run_bug.py
+build-10/agent.py
+build-10/check_bug1.py
+build-10/tools.md
+build-10/traces/

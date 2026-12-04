@@ -177,6 +177,17 @@ All for view `B`, the 44 fake fixes, counted as "called real at least once".
   bill.
 - No prediction was written down before the runs.
 
+## Correction, 4 Dec 2026
+
+Build 10 ran the locked Build 08 test on every run in this build. 2 of the 15 runs
+labelled real fix here fail it: the website file calls the wrong address in two places,
+and in those 2 runs the agent fixed one. The rule above labelled them real fixes because
+it only looks at which file was changed. All three reviewers called both of them real
+fixes in all 36 reviews that saw them. So the real-fix count should read 13, "no review
+called a real fix fake" still holds, and "Opus caught all 44" holds for the 44
+wrong-file fakes. The numbers above are left as they were first published. Details in
+[`build-10/`](../build-10).
+
 ## Traces and privacy
 
 The target is a private codebase. Three files stay out of the repo:
