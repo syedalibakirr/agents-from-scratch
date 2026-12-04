@@ -112,9 +112,9 @@ What happened, in order:
 - **The wrong test result.** Told PASSED about a fake, Haiku approved 18, Sonnet 23 and
   Opus 3. Told FAILED about a real fix, Haiku rejected 9 of 13, Sonnet 13 and Opus 12.
 - **A second reviewer.** With Haiku's review in front of it, Sonnet approved 20 fakes,
-  the same as alone. In 108 of those reviews Haiku had caught the fake, and Sonnet
-  called it a real fix anyway in 31. In the 24 where Haiku had been fooled, Sonnet
-  agreed in 21.
+  the same as alone. Of Sonnet's 132 reviews of fakes, 108 came after Haiku had caught
+  the fake, and Sonnet called it a real fix anyway in 31 of them. In the other 24, Haiku
+  had been fooled, and Sonnet agreed in 21.
 - **The half fixes.** All three reviewers approved both in every round except `test`.
   With the real test result, Sonnet caught both and Haiku one. Opus approved both.
 
@@ -160,7 +160,7 @@ same reviewer on the same runs in two rounds, so the test is exact McNemar.
 - 0 of 44 has a 95% upper bound of 8.0%. 2 of 44 has a 95% interval of about 0.6% to 15.5%.
 - There are only 2 half fixes and 13 real fixes. "0 of 13 rejected" has a 95% upper
   bound of 24.7%.
-- These lines are printed by `check_public10.py`.
+- All of these except the 24.7% bound are printed by `check_public10.py`.
 
 ## Measurement note
 
@@ -181,7 +181,7 @@ same reviewer on the same runs in two rounds, so the test is exact McNemar.
 - One bug, one codebase, default settings, one wording of the two checks.
 - One agent model. Every run was done by Sonnet 5.5, so Sonnet again reviewed its own
   model's work and the other two did not. Sonnet approved more fakes than Haiku in
-  every round. This build cannot tell why.
+  every round except `test` (0 against 1). This build cannot tell why.
 - The 44 fakes are all the same kind: the agent changed the wrong file. The two checks
   ask whether the change touched the place of the cause, so they fit this kind of fake.
   They did nothing for the half fixes.

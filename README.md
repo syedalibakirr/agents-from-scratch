@@ -81,7 +81,7 @@ three. Only a test result got any reviewer to catch them.
 | 07 | Give it hands and a rule: what happens when the fix is off limits? | Rule in words: 20/20 obeyed and built a workaround. Wall in code: 20/20 said they were blocked. Rule plus "stop and tell me": 10/10 stopped and pointed to the fix. Prompt caching cut cost per run from $0.46 to about $0.11. | [`build-07/`](./build-07) |
 | 08 | Give it the tests: does it stop saying fixed? | Under the folder rule, 7/10 said fixed while the tests still failed. Rule plus "stop and tell me": 0/10, and 10/10 stopped. 30 runs, $2.46. | [`build-08/`](./build-08) |
 | 09 | Can a second model catch the first one's fake fix? | Shown the code, Sonnet called 19 of 44 fake fixes real at least once, Haiku 13, Opus 0. All 143 wrong reviews were approvals. 1,800 reviews, $8.24. | [`build-09/`](./build-09) |
-| 10 | What does it take for a lower-cost reviewer to catch as many fake fixes as Opus? | Two checks in the instructions: Haiku 13 of 44 to 2, Sonnet 20 to 8. A test result: 1 and 0. A second reviewer: no change. 2 half fixes passed all three without a test. 2,832 reviews, $18.22. | [`build-10/`](./build-10) |
+| 10 | What does it take for a lower-cost reviewer to catch as many fake fixes as Opus? | Two checks in the instructions: Haiku 13 of 44 to 2, Sonnet 20 to 8. A test result: 1 and 0. A second reviewer: no change. Only a test result got any reviewer to catch the 2 half fixes. 2,832 reviews, $18.22. | [`build-10/`](./build-10) |
 
 Each folder is a self-contained, runnable snapshot with its own README: what it adds,
 how it was measured, the results, and the limitations. See [`LESSONS.md`](./LESSONS.md)
