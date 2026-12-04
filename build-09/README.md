@@ -186,7 +186,7 @@ it only looks at which file was changed. All three reviewers called both of them
 fixes in all 36 reviews that saw them. So the real-fix count should read 13, "no review
 called a real fix fake" still holds, and "Opus caught all 44" holds for the 44
 wrong-file fakes. The numbers above are left as they were first published. Details in
-[`build-10/`](../build-10).
+[Build 10's correction section](../build-10/README.md#a-correction-to-build-09).
 
 ## Traces and privacy
 
