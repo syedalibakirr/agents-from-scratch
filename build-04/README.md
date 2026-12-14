@@ -13,6 +13,12 @@ that "a markdown file is an employee that will do the job perfectly every single
 time." This tests a narrow version of it: does the wording of one sentence in a
 markdown file change what an agent does?
 
+## Where this build fits
+
+- **Uses:** Build 03's `agent.py`, changed to load its tool descriptions from `tools.md`, and Build 03's `run_test.py`.
+- **Makes:** `FLOOD_TEST_RESULTS.md` and traces (gitignored), kept as `runs_private/` and `traces_private.jsonl` and scrubbed into `runs/*.md` and the sample `traces.jsonl` by `make_public_runs.py`.
+- **Feeds:** Build 05 starts from this `agent.py` and `run_test.py`.
+
 ## The setup
 
 The agent's three tool descriptions now live in `tools.md`, which `agent.py` loads

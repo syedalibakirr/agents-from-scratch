@@ -2,6 +2,12 @@
 
 The whole agent: a model, a loop, and three tools. No framework.
 
+## Where this build fits
+
+- **Uses:** nothing from another build. The agent reads any codebase you pass it by path.
+- **Makes:** `traces.jsonl` (gitignored), which `read_trace.py` and `trace_summary.py` print.
+- **Feeds:** Builds 02 and 03 start from a copy of this `agent.py`.
+
 ## What's here
 
 | File | What it does |

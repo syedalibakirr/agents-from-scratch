@@ -17,6 +17,12 @@ the model before a single tool call happened. That failure, and the fact that th
 test runner's own logging made it look like 20 clean, silent runs, is as much a
 finding here as the temperature-1 data.
 
+## Where this build fits
+
+- **Uses:** Build 04's `agent.py` with a `TEMP` switch for temperature, and Build 04's `run_test.py` with one line changed.
+- **Makes:** `FLOOD_TEST_RESULTS.md` (gitignored); the 20-run file kept in `runs_private/` is scrubbed into `RESULTS_20_RUNS_DEFAULT.md` by `make_public_results.py`.
+- **Feeds:** Build 06 starts from this `agent.py` and `run_test.py`.
+
 ## Setup
 
 - Agent: the same loop as build-01/build-03/build-04 (`agent.py`), with one addition —

@@ -11,6 +11,12 @@ review cost about 29 times what a Haiku review cost. This build asks what it tak
 Haiku 5.5 or Sonnet 5.5 to catch as many fake fixes as Opus, and what that costs. It
 also found that 2 of the 15 runs Build 09 called real fixes were only half fixed.
 
+## Where this build fits
+
+- **Uses:** Build 09's cases and answer key, Build 08's `check_recommend.py`, and `_private/build8-pristine`.
+- **Makes:** `test_results.jsonl` and 59 new cases with a new answer key (gitignored), then `RESULTS_BUILD10.txt` and `verdicts_public.csv`.
+- **Feeds:** nothing yet.
+
 ## The setup
 
 No new agent runs. The reviewers are shown 59 saved runs from Builds 07 and 08, all on

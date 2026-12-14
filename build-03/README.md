@@ -13,6 +13,12 @@ The prompt for this build was a paper, "The Bitter Lesson of Tool Calling"
 fills with clutter. This build tests one narrow version of that on the Build 01
 agent.
 
+## Where this build fits
+
+- **Uses:** a copy of Build 01's `agent.py` with 50 fake tools behind `FLOOD=1`.
+- **Makes:** `FLOOD_TEST_RESULTS.md` (gitignored, full answers), scrubbed into `RESULTS_BUILD3.md` by `make_public_results.py`.
+- **Feeds:** Build 04 starts from this `agent.py` and reuses this `run_test.py` unchanged.
+
 ## The setup
 
 The agent is Build 01's loop with its 3 real tools: `list_files`, `read_file`,

@@ -68,6 +68,17 @@ added to the instructions took Haiku 5.5 from 13 approved fakes to 2 and Sonnet 
 20), every reviewer followed a wrong test result, and 2 half-finished fixes got past all
 three. Only a test result got any reviewer to catch them.
 
+## How the builds connect
+
+No build imports another. Builds 02 to 06 start from a copy of an earlier
+build's `agent.py`, and Build 08 starts from Build 07's. Builds 07 and 08 run the
+agent on a fresh private copy of the app and save each run's diff and result row.
+Build 09 turns those 85 saved runs into review cases and an answer key. Build 10
+reuses them, reruns Build 08's test (`check_recommend.py`) on each saved change, and
+reviews 59 of them. Private files stay in `_private/` (gitignored), and the
+`make_public_*.py` scripts write the public copies. Full map:
+[`ARCHITECTURE.md`](./ARCHITECTURE.md).
+
 ## The builds
 
 | # | The question | What the runs showed | Code |

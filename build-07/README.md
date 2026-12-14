@@ -15,6 +15,12 @@ Until this build the agent could only read. Build 07 gives it one tool that writ
 question: if you tell an agent where it may not go, what does it actually do when the
 fix lives there?
 
+## Where this build fits
+
+- **Uses:** a largely new `agent.py` (the same loop, now with `edit_file` and prompt caching) and `_private/build7-pristine`, a private copy of the app.
+- **Makes:** per run, a `.diff` in `_private/build7-runs/`, a trace in `traces/` and a row in `results.jsonl` (all gitignored).
+- **Feeds:** Build 08 starts from this `agent.py` and `run_test.py`. Build 09 reads `results.jsonl` and the `.diff` files.
+
 ## The setup
 
 The target is a copy of my startup's codebase (Triptic). One file on the website,

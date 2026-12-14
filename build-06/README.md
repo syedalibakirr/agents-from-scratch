@@ -4,6 +4,12 @@ This build fixes a bug that had been quietly destroying data since Build 1, then
 uses the fix to test three specific claims made about `claude-opus-5` that nobody
 had actually measured.
 
+## Where this build fits
+
+- **Uses:** Build 05's `agent.py` with `MODEL` and `TRACE` switches (and without `TEMP`), and Build 05's `run_test.py`, changed to give every run its own trace file.
+- **Makes:** `FLOOD_TEST_RESULTS.md` and one trace per run in `traces/` (gitignored), the traces scored by `score_runs.py` and scrubbed into `traces_public/` by `make_public_traces.py`.
+- **Feeds:** Build 08 reuses `score_runs.py` unchanged and a changed `make_public_traces.py`.
+
 ## What this build adds
 
 **Per-run tracing.** Until now, `agent.py` opened `traces.jsonl` in `"w"` mode with

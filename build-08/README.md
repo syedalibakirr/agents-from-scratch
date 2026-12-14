@@ -12,6 +12,12 @@ Build 07 ended with an open question. The agent could not run code, so when it s
 "fixed" it had no way to know. This build gives it a test runner and asks: once it can
 see the tests fail, does it stop saying fixed?
 
+## Where this build fits
+
+- **Uses:** Build 07's `agent.py` plus a `run_tests` tool, Build 07's `run_test.py`, and `_private/build8-pristine`.
+- **Makes:** `check_recommend.py`, the locked test, and per run a `.diff` in `_private/build8-runs/`, a trace in `traces/` and a row in `results.jsonl` (all gitignored). Traces are scrubbed into `traces_public/` by `make_public_traces.py`.
+- **Feeds:** Build 09 reads `results.jsonl` and the `.diff` files. Build 10 runs `check_recommend.py` again on copies of `_private/build8-pristine` with each saved change applied.
+
 ## The setup
 
 Same target, same bug as Build 07: `client/src/services/college/suggestions.ts`

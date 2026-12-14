@@ -5,6 +5,12 @@ This build runs the controlled version of that experiment: same question, same r
 same 3-tool agent from Build 1 — plus three switches to damage it on purpose, one at
 a time.
 
+## Where this build fits
+
+- **Uses:** a copy of Build 01's `agent.py` with three damage switches added.
+- **Makes:** `build2_results.json`, written by `break_test.py`, and a `traces.jsonl` per run (gitignored).
+- **Feeds:** no later code. Build 03 starts from Build 01's agent, not this one.
+
 ## What's here
 
 | File | What it does |

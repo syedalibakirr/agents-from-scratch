@@ -13,6 +13,12 @@ usual answer to that is a second model that reviews the first one's work. This b
 tests the reviewer: when a second model looks at an agent's finished work, how often
 does it approve a fake fix as a real one?
 
+## Where this build fits
+
+- **Uses:** `results.jsonl` and the `.diff` files from Builds 07 and 08 (85 runs). No agent runs.
+- **Makes:** `_private/build9-cases/cases.jsonl` and `answer_key.jsonl` (gitignored), then `RESULTS_BUILD9.txt` and `verdicts_public.csv`.
+- **Feeds:** Build 10 reads the cases and the answer key.
+
 ## The setup
 
 No new agent runs. The reviewer is shown 85 saved runs from Builds 07 and 08, all on
