@@ -9,6 +9,44 @@ and the failures. Nothing here is a claim you have to take on trust.
 
 `10 of 30 builds shipped` · `Python + the Anthropic API` · `every number comes from a trace`
 
+## The series at a glance
+
+```mermaid
+flowchart TD
+    subgraph R["Builds 01 to 06: the agent reads a codebase"]
+        B01["Build 01<br/>the loop"]
+        B02["Build 02<br/>damage switches"]
+        B03["Build 03<br/>50 fake tools"]
+        B04["Build 04<br/>3 wordings of one sentence"]
+        B05["Build 05<br/>20 identical runs"]
+        B06["Build 06<br/>one trace per run"]
+    end
+    subgraph E["Builds 07 and 08: the agent edits a private app copy"]
+        B07["Build 07<br/>edit_file and a folder rule"]
+        B08["Build 08<br/>run_tests and a locked test"]
+    end
+    subgraph V["Builds 09 and 10: no agent, a model reviews saved runs"]
+        B09["Build 09<br/>3 reviewers, 85 runs"]
+        B10["Build 10<br/>what helps a cheaper reviewer"]
+    end
+    B01 -.->|copied| B02
+    B01 -.->|copied| B03
+    B03 -.->|copied| B04
+    B04 -.->|copied| B05
+    B05 -.->|copied| B06
+    B06 -.->|same loop, new code| B07
+    B06 -.->|2 scripts copied| B08
+    B07 -.->|copied| B08
+    B07 ==>|saved runs| B09
+    B08 ==>|saved runs| B09
+    B09 ==>|cases and answer key| B10
+    B08 -->|locked test rerun| B10
+```
+
+Dotted arrows mean a build starts from a copy of an earlier build's code. Thick arrows
+mean a build reads files that an earlier build saved. Build 10 also reruns Build 08's
+locked test. Each new build adds one box here.
+
 ## What an agent actually is
 
 1. Your code sends the model a task, a list of tools, and the conversation so far.
@@ -76,7 +114,7 @@ that build's `agent.py` many times and records every run. Builds 09 and 10 run n
 their scripts review the runs saved by Builds 07 and 08.
 
 No build imports code from another. Each folder is a snapshot, and the builds are linked
-in exactly three ways. Every link is listed here, and there are no others.
+in exactly three ways. ARCHITECTURE.md lists every link, and there are no others.
 
 **1. Copied code.** Each build's agent starts from a copy of an earlier build's agent.
 Every part below is named by its build, so Build 04's agent is "Build 04 agent".
@@ -92,11 +130,8 @@ Every part below is named by its build, so Build 04's agent is "Build 04 agent".
 | Build 07 agent | `build-07/agent.py` | the same loop, mostly new code | `edit_file`, prompt caching |
 | Build 08 agent | `build-08/agent.py` | Build 07 agent | a `run_tests` tool |
 
-The runners are copied the same way: `build-03/run_test.py` → `build-04` (same file) →
-`build-05` → `build-06`, and `build-07/run_test.py` → `build-08/run_test.py`. Also
-copied: `build-06/score_runs.py` → `build-08` (same file),
-`build-06/make_public_traces.py` → `build-08`, and `build-09/reviewer_parse.py` →
-`build-10` (same file).
+The runners and a few helper scripts are copied the same way. ARCHITECTURE.md lists
+every one.
 
 **2. Saved runs.** A later build reads files an earlier build wrote. These files are
 gitignored because they contain private code.
