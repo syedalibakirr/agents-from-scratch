@@ -70,14 +70,38 @@ three. Only a test result got any reviewer to catch them.
 
 ## How the builds connect
 
-No build imports another. Builds 02 to 06 start from a copy of an earlier
-build's `agent.py`, and Build 08 starts from Build 07's. Builds 07 and 08 run the
-agent on a fresh private copy of the app and save each run's diff and result row.
-Build 09 turns those 85 saved runs into review cases and an answer key. Build 10
-reuses them, reruns Build 08's test (`check_recommend.py`) on each saved change, and
-reviews 59 of them. Private files stay in `_private/` (gitignored), and the
-`make_public_*.py` scripts write the public copies. Full map:
-[`ARCHITECTURE.md`](./ARCHITECTURE.md).
+How a build runs: in Build 01 you run `agent.py` yourself, in Build 02 `break_test.py`
+runs it, and in Builds 03 to 08 `run_test.py` runs that build's `agent.py` many times and
+records every run. Builds 09 and 10 run no agent: their scripts review runs saved by Builds 07 and 08.
+
+No build imports code from another. Each folder is a snapshot, and the builds are linked
+in exactly three ways. Every link is listed here, and there are no others.
+
+**1. Copied code.** A build starts from a copy of an earlier build's file and changes it.
+
+- `build-01/agent.py` → `build-02/agent.py` (adds 3 damage switches)
+- `build-01/agent.py` → `build-03/agent.py` (adds 50 fake tools)
+- `build-03/agent.py` → `build-04/agent.py` → `build-05/agent.py` → `build-06/agent.py`
+- `build-03/run_test.py` → `build-04/run_test.py` (same file) → `build-05/run_test.py` → `build-06/run_test.py`
+- `build-07/agent.py` → `build-08/agent.py` (adds the `run_tests` tool), and `build-07/run_test.py` → `build-08/run_test.py`
+- `build-06/score_runs.py` → `build-08/score_runs.py` (same file), and `build-06/make_public_traces.py` → `build-08/make_public_traces.py`
+- `build-09/reviewer_parse.py` → `build-10/reviewer_parse.py` (same file)
+
+**2. Saved runs.** A later build reads files an earlier build wrote. These files are
+gitignored because they contain private code.
+
+- `build-07/run_test.py` and `build-08/run_test.py` save every run (a diff and a result row). `build-09/make_cases.py` reads them.
+- `build-09/make_cases.py` writes the review cases and the answer key. `build-09/reviewer.py`, `build-09/score.py`, `build-10/make_test_results.py` and `build-10/make_cases10.py` read them.
+- `build-10/make_cases10.py` writes the Build 10 cases and answer key. `build-10/reviewer10.py` and `build-10/score10.py` read them.
+
+**3. A test run by path.** `build-10/make_test_results.py` runs `build-08/check_recommend.py`
+on a fresh copy of the app with each saved change applied. Inside Build 08, the agent's
+`run_tests` tool and `run_test.py` run the same file.
+
+Every `agent.py` in builds 01 to 08 calls the Anthropic API in a tool loop, and the two
+reviewers call it once per review. A build's `RESULTS` file is written by that build's own
+scripts, and no build reads another build's `RESULTS` file. The full map, with every file
+and code line, is in [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 
 ## The builds
 
