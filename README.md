@@ -70,31 +70,42 @@ three. Only a test result got any reviewer to catch them.
 
 ## How the builds connect
 
-How a build runs: in Build 01 you run `agent.py` yourself, in Build 02 `break_test.py`
-runs it, and in Builds 03 to 08 `run_test.py` runs that build's `agent.py` many times and
-records every run. Builds 09 and 10 run no agent: their scripts review runs saved by Builds 07 and 08.
+How a build runs: I start each build's script by hand. In Build 01 I run `agent.py`
+directly, in Build 02 `break_test.py` runs it, and in Builds 03 to 08 `run_test.py` runs
+that build's `agent.py` many times and records every run. Builds 09 and 10 run no agent:
+their scripts review the runs saved by Builds 07 and 08.
 
 No build imports code from another. Each folder is a snapshot, and the builds are linked
 in exactly three ways. Every link is listed here, and there are no others.
 
-**1. Copied code.** A build starts from a copy of an earlier build's file and changes it.
+**1. Copied code.** Each build's agent starts from a copy of an earlier build's agent.
+Every part below is named by its build, so Build 04's agent is "Build 04 agent".
 
-- `build-01/agent.py` → `build-02/agent.py` (adds 3 damage switches)
-- `build-01/agent.py` → `build-03/agent.py` (adds 50 fake tools)
-- `build-03/agent.py` → `build-04/agent.py` → `build-05/agent.py` → `build-06/agent.py`
-- `build-03/run_test.py` → `build-04/run_test.py` (same file) → `build-05/run_test.py` → `build-06/run_test.py`
-- `build-07/agent.py` → `build-08/agent.py` (adds the `run_tests` tool), and `build-07/run_test.py` → `build-08/run_test.py`
-- `build-06/score_runs.py` → `build-08/score_runs.py` (same file), and `build-06/make_public_traces.py` → `build-08/make_public_traces.py`
-- `build-09/reviewer_parse.py` → `build-10/reviewer_parse.py` (same file)
+| Part | File | Starts from | What changed |
+|---|---|---|---|
+| Build 01 agent | `build-01/agent.py` | nothing | the loop, 3 tools, a trace |
+| Build 02 agent | `build-02/agent.py` | Build 01 agent | 3 damage switches |
+| Build 03 agent | `build-03/agent.py` | Build 01 agent | 50 fake tools |
+| Build 04 agent | `build-04/agent.py` | Build 03 agent | tool text read from `tools.md` |
+| Build 05 agent | `build-05/agent.py` | Build 04 agent | a temperature switch |
+| Build 06 agent | `build-06/agent.py` | Build 05 agent | model and trace file set per run |
+| Build 07 agent | `build-07/agent.py` | the same loop, mostly new code | `edit_file`, prompt caching |
+| Build 08 agent | `build-08/agent.py` | Build 07 agent | a `run_tests` tool |
+
+The runners are copied the same way: `build-03/run_test.py` → `build-04` (same file) →
+`build-05` → `build-06`, and `build-07/run_test.py` → `build-08/run_test.py`. Also
+copied: `build-06/score_runs.py` → `build-08` (same file),
+`build-06/make_public_traces.py` → `build-08`, and `build-09/reviewer_parse.py` →
+`build-10` (same file).
 
 **2. Saved runs.** A later build reads files an earlier build wrote. These files are
 gitignored because they contain private code.
 
-- `build-07/run_test.py` and `build-08/run_test.py` save every run (a diff and a result row). `build-09/make_cases.py` reads them.
-- `build-09/make_cases.py` writes the review cases and the answer key. `build-09/reviewer.py`, `build-09/score.py`, `build-10/make_test_results.py` and `build-10/make_cases10.py` read them.
-- `build-10/make_cases10.py` writes the Build 10 cases and answer key. `build-10/reviewer10.py` and `build-10/score10.py` read them.
+- The Build 07 runner (`build-07/run_test.py`) and Build 08 runner (`build-08/run_test.py`) save every run (a diff and a result row). The Build 09 case builder (`build-09/make_cases.py`) reads them.
+- The Build 09 case builder writes the review cases and the answer key. The Build 09 reviewer (`build-09/reviewer.py`), Build 09 scorer (`build-09/score.py`), Build 10 test replay (`build-10/make_test_results.py`) and Build 10 case builder (`build-10/make_cases10.py`) read them.
+- The Build 10 case builder writes the Build 10 cases and answer key. The Build 10 reviewer (`build-10/reviewer10.py`) and Build 10 scorer (`build-10/score10.py`) read them.
 
-**3. A test run by path.** `build-10/make_test_results.py` runs `build-08/check_recommend.py`
+**3. A test run by path.** The Build 10 test replay runs the Build 08 locked test (`build-08/check_recommend.py`)
 on a fresh copy of the app with each saved change applied. Inside Build 08, the agent's
 `run_tests` tool and `run_test.py` run the same file.
 
